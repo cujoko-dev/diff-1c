@@ -1,7 +1,6 @@
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -131,11 +130,7 @@ class Processor:
                 ]
             if yname is not None:
                 tool_args += ["--L2", yname]
-        exit_code = subprocess.check_call(tool_args)
-        if exit_code != 0:
-            raise Exception(
-                f"Diff files '{base_file_path}' and '{mine_file_path}' failed"
-            )
+        subprocess.check_call(tool_args)
 
 
 def run(args) -> None:
@@ -156,4 +151,4 @@ def run(args) -> None:
         processor.run(base_file_path, mine_file_path, bname, yname)
     except Exception as exc:
         logger.exception(exc)
-        sys.exit(1)
+        raise SystemExit(1) from exc
